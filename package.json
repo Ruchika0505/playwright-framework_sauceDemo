@@ -1,0 +1,33 @@
+{
+  "name": "playwright-framework",
+  "version": "1.0.0",
+  "description": "Beginner-friendly Playwright automation framework for SauceDemo",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:chromium": "playwright test --project=chromium",
+    "test:firefox": "playwright test --project=firefox",
+    "test:webkit": "playwright test --project=webkit",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "automation",
+    "saucedemo"
+  ],
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "dotenv": "^16.6.1",
+    "playwright": "^1.66.0"
+  },
+  "main": "playwright.config.js",
+  "directories": {
+    "test": "tests"
+  },
+  "author": "ruchika",
+  "dependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}

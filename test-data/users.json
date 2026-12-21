@@ -1,0 +1,32 @@
+{
+  "validUser": {
+    "username": "standard_user",
+    "password": "secret_sauce"
+  },
+  "invalidUsernames": [
+    { "username": "invalid_user", "password": "secret_sauce", "expectedError": "Username and password do not match any user in this service" },
+    { "username": "wrong_name", "password": "secret_sauce", "expectedError": "Username and password do not match any user in this service" }
+  ],
+  "invalidPasswords": [
+    { "username": "standard_user", "password": "wrong_password", "expectedError": "Username and password do not match any user in this service" },
+    { "username": "standard_user", "password": "12345", "expectedError": "Username and password do not match any user in this service" }
+  ],
+  "emptyFieldScenarios": [
+    { "username": "", "password": "secret_sauce", "expectedError": "Username is required" },
+    { "username": "standard_user", "password": "", "expectedError": "Password is required" },
+    { "username": "", "password": "", "expectedError": "Username is required" }
+  ],
+  "lockedOutScenario": {
+    "username": "locked_out_user",
+    "password": "secret_sauce",
+    "expectedError": "Sorry, this user has been locked out."
+  },
+  "checkoutCustomer": {
+    "firstName": "Test",
+    "lastName": "User",
+    "postalCode": "560001"
+  },
+  "product": {
+    "name": "Sauce Labs Backpack"
+  }
+}
