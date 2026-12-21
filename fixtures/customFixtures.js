@@ -30,7 +30,8 @@ const test = base.extend({
   loggedInPage: async ({ page }, use) => {
     const loginPage = new LoginPage(page);
     await loginPage.goto();
-    await loginPage.login(process.env.STANDARD_USERNAME, process.env.PASSWORD);
+    // await loginPage.login(process.env.STANDARD_USERNAME, process.env.PASSWORD);
+    await loginPage.login(process.env.SAUCE_USERNAME, process.env.SAUCE_PASSWORD)
     await use(page);
   },
 });

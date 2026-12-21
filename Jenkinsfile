@@ -1,11 +1,11 @@
 pipeline {
     agent any
 
-    environment {
-        BASE_URL = 'https://www.saucedemo.com'
-        USERNAME = 'standard_user'
-        PASSWORD = credentials('sauce-password')
-    }
+   environment {
+    BASE_URL = 'https://www.saucedemo.com'
+    SAUCE_USERNAME = 'standard_user'
+    SAUCE_PASSWORD = credentials('sauce-password')
+}
 
     stages {
         stage('Checkout') {
