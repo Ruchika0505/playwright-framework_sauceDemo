@@ -1,9 +1,13 @@
 pipeline {
-
     agent any
 
-    stages {
+    environment {
+        BASE_URL = 'https://www.saucedemo.com'
+        USERNAME = 'standard_user'
+        PASSWORD = credentials('sauce-password')
+    }
 
+    stages {
         stage('Checkout') {
             steps {
                 echo 'Getting project from GitHub'
@@ -34,6 +38,12 @@ pipeline {
 
     post {
         always {
+            //for Report             
+                publishHTML([
+                reportDir: 'playwright-report',
+                reportFiles: 'index.html',
+                reportName: 'Playwright Report'
+            ])
             archiveArtifacts artifacts: 'playwright-report/**, test-results/**',
                              allowEmptyArchive: true
         }
