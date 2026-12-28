@@ -33,13 +33,13 @@ jobs:
         shell: bash
         env:
           BASE_URL: ${{ secrets.BASE_URL }}
-          USERNAME: ${{ secrets.USERNAME }}
-          PASSWORD: ${{ secrets.PASSWORD }}
+          SAUCE_USERNAME: ${{ secrets.SAUCE_USERNAME }}
+          SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
         run: |
           {
             printf 'BASE_URL=%s\n' "$BASE_URL"
-            printf 'USERNAME=%s\n' "$USERNAME"
-            printf 'PASSWORD=%s\n' "$PASSWORD"
+            printf 'USERNAME=%s\n' "$SAUCE_USERNAME"
+            printf 'PASSWORD=%s\n' "$SAUCE_PASSWORD"
           } > .env
 
       # Step 5: Install Playwright Browsers
