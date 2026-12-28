@@ -48,7 +48,7 @@ jobs:
 
       # Step 6: Run WebKit Tests
       - name: Run Playwright Tests
-        run: npx playwright test --project=webkit
+        run: npx playwright test 
 
       # Step 7: Upload HTML Report
       - name: Upload HTML Report
